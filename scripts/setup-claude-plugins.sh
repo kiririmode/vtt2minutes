@@ -15,7 +15,7 @@ PLUGINS=(
 )
 
 # Add marketplace (only if not already installed)
-if claude plugin marketplace list 2>/dev/null | grep -q "${MARKETPLACE_NAME}"; then
+if grep -q "${MARKETPLACE_NAME}" < <(claude plugin marketplace list 2>/dev/null); then
     echo "Marketplace '${MARKETPLACE_NAME}' is already installed, skipping..."
 else
     echo "Adding marketplace: ${MARKETPLACE_URL}"
