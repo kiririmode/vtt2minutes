@@ -333,7 +333,7 @@ class TestBatchJobCollection:
             collection = BatchJobCollection()
             collection.add_job(job1)
 
-            with pytest.raises(ValueError, match="Job for .* already exists"):
+            with pytest.raises(ValueError, match=r"Job for .* already exists"):
                 collection.add_job(job2)
 
     def test_remove_job(self) -> None:
